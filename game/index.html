@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An original offline space exploration game. Pilot the Kestrel, chart six living worlds, manage fuel and oxygen, and bring the archive home.">
+<title>PELAGIC — The Far Lantern</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="masthead">
+    <div class="wordmark">PELAGIC<span class="brand-star">✦</span><small>THE FAR LANTERN</small></div>
+    <div class="header-center"><span class="live-dot"></span> OUTER REACH / SURVEY 07 <span class="divider">|</span> <span id="flight-clock">T+ 00:00</span></div>
+    <div class="header-right"><button id="sound" class="small-button" aria-label="Toggle sound">SOUND ON</button><button id="pause" class="small-button" aria-label="Pause expedition">PAUSE Ⅱ</button></div>
+  </header>
+  <section class="telemetry" aria-label="Expedition resources">
+    <div class="telemetry-label"><span class="outline-cross">✧</span> KESTREL <small>SURVEY CRAFT · 01</small></div>
+    <div class="resource"><div><span class="resource-label">01 / FUEL</span><b><span id="fuel-value">100</span><small>%</small></b></div><div class="meter"><i id="fuel-bar"></i></div></div>
+    <div class="resource"><div><span class="resource-label">02 / OXYGEN</span><b><span id="oxygen-value">100</span><small>%</small></b></div><div class="meter oxygen"><i id="oxygen-bar"></i></div></div>
+    <div class="archive-counter"><span class="resource-label">03 / SIGNALS CHARTED</span><b><span id="discovery-count">0</span><em>/ 06</em></b><div id="signal-pips" aria-label="0 of 6 signals charted"></div></div>
+  </section>
+  <aside class="mission-panel">
+    <div class="section-label">THE EXPEDITION <span>↗</span></div>
+    <h1>A little light.<br>A long way<br>from home.</h1>
+    <p class="mission-copy">Six signals have crossed the dark.<br>Find what sent them.<br>Bring their stories home.</p>
+    <div class="mission-rule"></div>
+    <div class="section-label">FLIGHT PLAN</div>
+    <ol class="flight-plan"><li><span>01</span> Chart all six signals</li><li><span>02</span> Keep your reserves alive</li><li id="return-step"><span>03</span> Return to Asterion Gate</li></ol>
+    <div class="mission-rule"></div>
+    <div class="section-label">CARTOGRAPHER'S NOTE</div>
+    <p class="note">“The universe is not empty.<br>We have only been<br>listening too loudly.”</p>
+    <div class="signature">— FIELD OFFICE, 2189</div>
+    <div class="legend"><div><i class="legend-point"></i> Uncharted signal</div><div><i class="legend-point charted"></i> Archive secured</div><div><i class="legend-trail"></i> Your flight path</div></div>
+    <div class="coordinate" id="coordinate">X 0138 · Y 0430</div>
+  </aside>
+  <section class="map-panel" aria-label="Interactive star chart">
+    <canvas id="chart" aria-label="Star chart with the Kestrel ship, six survey sites, and Asterion Gate. Click a site to plot a course."></canvas>
+    <div class="map-heading"><span>THE LANTERN REACH</span><small>SECTOR 07.14 / UNCHARTED TERRITORY</small></div>
+    <div class="map-scale"><span>0</span><i></i><span>1 LIGHT MINUTE</span></div>
+    <div class="map-notice" id="notice">WELCOME ABOARD, CARTOGRAPHER.</div>
+    <div id="scan-readout" class="scan-readout" hidden><span id="scan-name">READING THE SIGNAL</span><strong id="scan-percent">0%</strong><div><i id="scan-bar"></i></div><small id="scan-timer">PROBE ACTIVE</small></div>
+  </section>
+  <aside class="journal-panel">
+    <div class="section-label">FIELD JOURNAL <span id="journal-count">01</span></div>
+    <div class="journal-sub">THINGS THE DARK HAS KEPT</div>
+    <div id="journal" role="log" aria-live="polite"></div>
+    <div class="specimen-panel"><span class="section-label">DEEP SURVEY SPECIMENS</span><div><b id="specimen-count">00</b><span>OPTIONAL COLLECTION<br>MORE FUEL · MORE WONDER</span></div></div>
+    <div class="return-card"><span class="live-dot"></span><span>ASTERION GATE<small>HOME BEACON · ALWAYS LISTENING</small></span><b>⌁</b></div>
+  </aside>
+  <footer class="command-deck">
+    <div class="target-symbol" id="target-symbol">⌖</div>
+    <div class="target-info"><span class="section-label" id="target-kind">HOME BEACON</span><h2 id="target-name">Asterion Gate</h2><p id="target-hint">Your departure point. Six quiet worlds wait beyond the gate.</p></div>
+    <div class="target-distance"><span class="section-label">RANGE / STATUS</span><b id="target-range">DOCKED</b><span id="target-status">READY FOR DEPARTURE</span></div>
+    <button class="action-button" id="interact">E <span>SURVEY SITE</span><b>↗</b></button>
+  </footer>
+  <div class="key-strip"><span><kbd>W A S D</kbd> / <kbd>↑ ↓ ← →</kbd> STEER</span><span><kbd>MOUSE</kbd> PLOT COURSE</span><span><kbd>E</kbd> SURVEY / DOCK</span><span><kbd>SHIFT</kbd> BOOST · 2× FUEL</span><span><kbd>ESC</kbd> PAUSE</span><span><kbd>R</kbd> RESTART</span></div>
+  <section class="intro-layer" id="intro-layer">
+    <div class="intro-card">
+      <div class="section-label">AN EXPEDITION INTO THE QUIET</div>
+      <h2>THE FAR<br><span>LANTERN.</span></h2>
+      <p>You are the last cartographer on a little ship.<br>Six worlds are calling. Answer them.</p>
+      <div class="intro-facts"><span><b>06</b>WORLDS TO KNOW</span><span><b>05–10</b>MINUTE EXPEDITION</span><span><b>01</b>WAY HOME</span></div>
+      <button id="begin" class="primary-button">BEGIN EXPEDITION <span>↗</span></button>
+      <div class="intro-controls">CLICK A WORLD TO FLY · E TO SURVEY<br>FUEL BUYS DISTANCE. OXYGEN BUYS TIME.</div>
+    </div>
+  </section>
+  <section id="event-layer" class="event-layer" hidden aria-label="Survey event">
+    <article class="event-card">
+      <div class="event-top"><span class="section-label" id="event-kicker">SIGNAL ACQUIRED</span><span id="event-number">01 / 06</span></div>
+      <div class="event-illustration"><canvas id="specimen-art" width="680" height="240" aria-label="Procedural illustration of discovered life"></canvas></div>
+      <div class="event-body"><div class="section-label" id="event-kind">UNCLASSIFIED DISCOVERY</div><h2 id="event-title">A garden without a sun</h2><p id="event-text"></p><div id="event-choices" class="event-choices"><button id="sweep"><b>ORBITAL SWEEP</b><span>18 seconds · −3 fuel</span><small>Chart signal + collect reserves</small></button><button id="deep"><b>DEEP SURVEY <i>✦</i></b><span>30 seconds · −10 fuel</span><small>Also preserve a living specimen</small></button></div><div id="event-reward" class="event-reward"></div><button id="continue" class="primary-button" hidden>KEEP EXPLORING <span>↗</span></button><button id="leave" class="text-button">Leave orbit · return later</button></div>
+    </article>
+  </section>
+  <section id="ending-layer" class="ending-layer" hidden><div class="ending-card"><span class="section-label" id="ending-kicker">ARCHIVE RECEIVED · EXPEDITION COMPLETE</span><h2 id="ending-title">THE DARK<br><em>ANSWERED.</em></h2><p id="ending-copy">Six worlds. Six stories. One small ship made it home.</p><div class="ending-stats"><div><b id="ending-signals">06</b><span>SIGNALS CHARTED</span></div><div><b id="ending-specimens">00</b><span>SPECIMENS SAVED</span></div><div><b id="ending-time">05:12</b><span>FLIGHT TIME</span></div></div><div class="ending-reserves" id="ending-reserves"></div><button id="again" class="primary-button">FLY ANOTHER EXPEDITION <span>↗</span></button><small class="ending-note">THE MAP IS NO LONGER EMPTY.</small></div></section>
+  <section id="pause-layer" class="pause-layer" hidden><div><span class="section-label">KESTREL / STATION KEEPING</span><h2>Take a breath.</h2><p>Time and resources are paused.</p><button id="resume" class="primary-button">RESUME FLIGHT <span>↗</span></button><button id="restart" class="text-button">Restart expedition</button></div></section>
+</main>
+<script src="src/mission.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
